@@ -36,4 +36,7 @@ Then reconnect to the normal user's shell:
 ssh <username>@<server-ip>
 ```
 
-Great.
+Great. From now on all you need to do to gain shell access again is:
+```bash
+ssh <username>@<server-ip>
+```
