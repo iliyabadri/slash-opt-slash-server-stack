@@ -54,7 +54,7 @@ sudo apt upgrade
 
 Install packages:
 ```bash 
-sudo apt install tor privoxy proxychains4 net-tools nmap ca-certificates curl git xrdp iptables iptables-persistent
+sudo apt install tor privoxy proxychains4 net-tools nmap ca-certificates curl git xrdp
 ```
 
 Configure Tor:
