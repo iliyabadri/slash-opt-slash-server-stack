@@ -4,7 +4,7 @@ Get your Debian release name:
 ```bash
 lsb_release -cs
 ```
-Keep the output in mind.
+- Keep the output in mind.
 
 List files in `/etc/apt`:
 ```bash 
@@ -54,18 +54,18 @@ sudo apt upgrade
 
 Install packages:
 ```bash 
-sudo apt install tor privoxy proxychains4 net-tools nmap curl git xrdp 
+sudo apt install tor privoxy proxychains4 net-tools nmap ca-certificates curl git xrdp iptables iptables-persistent
 ```
 
 Configure Tor:
 ```bash
 nano /etc/tor/torrc
 ```
-Search for `DataDirectory` with Ctrl+F. You must uncomment the line and make sure it is configured to:
+- Search for `DataDirectory` with Ctrl+F. You must uncomment the line and make sure it is configured to:
 ```bash
 DataDirectory /var/lib/tor
 ```
-Save via Ctrl+S then close via Ctrl+X.
+- Save via Ctrl+S then close via Ctrl+X.
 
 Disable the tor's default service fully:
 ```bash
@@ -75,7 +75,7 @@ Create a new service:
 ```bash
 sudo nano /etc/systemd/system/custom-tor.service
 ```
-Write the following content:
+- Write the following content:
 ```service
 [Unit]
 Description=Custom TOR Service 
@@ -96,7 +96,7 @@ RestartSec=3
 [Install]
 WantedBy=multi-user.target
 ```
-Save via Ctrl+S then close via Ctrl+X.
+- Save via Ctrl+S then close via Ctrl+X.
 
 Fix the permissions on the working directory:
 ```bash
@@ -111,11 +111,11 @@ Okay now we should get `proxychains4` up and running with tor:
 ```bash
 sudo nano /etc/proxychains4.conf
 ```
-Uncomment the line where it holds the socks address and edit it to:
+- Uncomment the line where it holds the socks address and edit it to:
 ```conf
 socks5 	127.0.0.1 9050
 ```
-Save via Ctrl+S then close via Ctrl+X.
+- Save via Ctrl+S then close via Ctrl+X.
 
 Now we are solid. Wait a little until our Tor service bootstraps then test updating your package manager via Tor:
 ```bash
